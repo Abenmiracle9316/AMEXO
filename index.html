@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMEXO — Think Digital. Manage Smarter.</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('amexo-theme');
+                document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <style>
+        :root {
+            --bg: #0b132b;
+            --surface: #1c2541;
+            --surface-alt: #0f172a;
+            --surface-grad-a: #1e293b;
+            --surface-grad-b: #0f172a;
+            --input-bg: #0f172a;
+            --nav-btn-bg: #334155;
+            --nav-btn-hover: #475569;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --green: #10b981;
+            --green-hover: #059669;
+            --orange: #f59e0b;
+            --red: #ef4444;
+            --purple: #a855f7;
+            --purple-pill-bg: rgba(168, 85, 247, 0.18);
+            --purple-pill-text: #e9d5ff;
+            --text: #f8fafc;
+            --text-soft: #cbd5e1;
+            --muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            --ticket-avail-bg: #1e293b;
+            --alert-err-bg: #7f1d1d;
+            --alert-err-text: #fecaca;
+            --alert-ok-bg: #064e3b;
+            --alert-ok-text: #a7f3d0;
+        }
+        :root[data-theme="light"] {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --surface-grad-a: #ffffff;
+            --surface-grad-b: #e2e8f0;
+            --input-bg: #f8fafc;
+            --nav-btn-bg: #e2e8f0;
+            --nav-btn-hover: #cbd5e1;
+            --accent: #b45309;
+            --accent-hover: #92400e;
+            --green: #047857;
+            --green-hover: #065f46;
+            --orange: #d97706;
+            --red: #dc2626;
+            --purple: #7e22ce;
+            --purple-pill-bg: rgba(126, 34, 206, 0.12);
+            --purple-pill-text: #6b21a8;
+            --text: #0f172a;
+            --text-soft: #334155;
+            --muted: #475569;
+            --border: #cbd5e1;
+            --shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+            --ticket-avail-bg: #ffffff;
+            --alert-err-bg: #fee2e2;
+            --alert-err-text: #991b1b;
+            --alert-ok-bg: #d1fae5;
+            --alert-ok-text: #065f46;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 18px;
+            line-height: 1.5;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .container { max-width: 1120px; margin: 0 auto; }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface);
+            padding: 14px 22px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo span {
+            background: var(--green);
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+        .nav-btns { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+        .nav-btn, .lang-btn {
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 8px 14px;
+            transition: background 0.15s ease, transform 0.1s ease;
+            border: 1px solid var(--border);
+        }
+        .nav-btn { background: var(--nav-btn-bg); color: var(--text); }
+        .nav-btn:hover { background: var(--nav-btn-hover); }
+        .nav-btn.primary { background: var(--green); color: #ffffff; border-color: var(--green); }
+        .nav-btn.primary:hover { background: var(--green-hover); }
+        .lang-btn { background: var(--surface-alt); color: var(--accent); border-color: var(--accent); }
+        .lang-btn:hover { opacity: 0.9; }
+
+        .campaign-banner {
+            background: linear-gradient(135deg, var(--surface-grad-a), var(--surface-grad-b));
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+        .campaign-tag {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .campaign-banner h1 { margin: 8px 0 6px 0; font-size: 28px; color: var(--text); }
+        .campaign-banner p { margin: 0; color: var(--muted); font-size: 14px; }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+        .stat-card {
+            background: var(--surface);
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .stat-card span {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            display: block;
+        }
+        .stat-card strong { font-size: 24px; display: block; margin-top: 4px; }
+
+        .section-heading { margin: 0 0 12px 0; font-size: 18px; }
+        .prize-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .prize-card {
+            background: linear-gradient(135deg, var(--surface-grad-a), var(--surface-grad-b));
+            border: 1px solid var(--accent);
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .prize-card strong { color: var(--accent); font-size: 16px; }
+        .prize-card p { font-size: 13px; color: var(--muted); margin: 8px 0 0 0; }
+
+        .ranked-board-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .ranked-card {
+            background: linear-gradient(135deg, var(--surface-grad-a), var(--surface-grad-b));
+            border: 1px solid var(--purple);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .rank-pill {
+            display: inline-block;
+            background: var(--purple-pill-bg);
+            color: var(--purple-pill-text);
+            border: 1px solid var(--purple);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+        .grid-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); }
+        .legend span { display: inline-flex; align-items: center; gap: 5px; }
+        .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+        .search-ticket { max-width: 220px; margin: 0 !important; padding: 8px 12px !important; }
+
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+            gap: 7px;
+            max-height: 330px;
+            overflow-y: auto;
+            padding: 12px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .t-btn {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.08s ease;
+        }
+        .t-btn.available {
+            background: var(--ticket-avail-bg);
+            color: var(--green);
+            border: 1px solid var(--green);
+        }
+        .t-btn.available:hover { background: var(--green); color: #ffffff; transform: scale(1.04); }
+        .t-btn.selected { background: var(--green); color: #ffffff; border: 1px solid var(--green); transform: scale(1.05); }
+        .t-btn.reserved { background: var(--orange); color: #0f172a; cursor: not-allowed; opacity: 0.92; }
+        .t-btn.booked, .t-btn.sold { background: var(--red); color: #ffffff; cursor: not-allowed; opacity: 0.88; }
+        .t-btn.winner { background: var(--purple); color: #ffffff; cursor: not-allowed; opacity: 0.95; }
+        .t-btn.highlight { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+        label { display: block; font-size: 13px; font-weight: 600; color: var(--text-soft); margin-top: 8px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 12px;
+            margin: 6px 0 12px 0;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+        .helper { font-size: 12px; color: var(--muted); display: block; margin: -6px 0 12px 0; }
+        .price-hint { font-size: 13px; color: var(--accent); font-weight: 700; display: block; margin: -4px 0 12px 0; }
+
+        .bank-info-box {
+            background: var(--surface-alt);
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px dashed var(--accent);
+            margin: 12px 0 16px 0;
+            font-size: 13.5px;
+            color: var(--text-soft);
+            line-height: 1.7;
+        }
+        .bank-info-box strong { color: var(--text); }
+        .bank-note { font-size: 12px; color: var(--muted); margin-top: 6px; display: block; }
+
+        .form-alert {
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: none;
+        }
+        .form-alert.error { background: var(--alert-err-bg); color: var(--alert-err-text); border: 1px solid var(--red); }
+        .form-alert.success { background: var(--alert-ok-bg); color: var(--alert-ok-text); border: 1px solid var(--green); }
+
+        .btn-main {
+            background: var(--green);
+            color: #ffffff;
+            border: none;
+            padding: 14px 18px;
+            width: 100%;
+            font-weight: 700;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 6px;
+        }
+        .btn-main:hover { background: var(--green-hover); }
+        .btn-main:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        .footer-card {
+            background: linear-gradient(135deg, var(--surface-grad-a), var(--surface-grad-b));
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            padding: 26px;
+            margin-top: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            box-shadow: var(--shadow);
+        }
+        .footer-top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .dev-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--surface-alt);
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .footer-contacts {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+        .contact-pill {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+        }
+        .telegram-pill {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #ffffff;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .telegram-pill:hover { opacity: 0.92; }
+
+        @media (max-width: 640px) {
+            body { padding: 12px; }
+            .campaign-banner { padding: 20px; }
+            .campaign-banner h1 { font-size: 22px; }
+            .card { padding: 18px; }
+            .ticket-grid { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); }
+        }
+        .range-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .range-tab {
+            background: var(--surface-alt);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .range-tab:hover { color: var(--text); border-color: var(--accent); }
+        .range-tab.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+        .bank-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .bank-row:last-of-type { border-bottom: none; }
+        .copy-btn {
+            background: var(--nav-btn-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .copy-btn.copied { background: var(--green); color: #ffffff; border-color: var(--green); }
+        .proof-preview {
+            display: none;
+            margin: 4px 0 12px 0;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            text-align: center;
+        }
+        .proof-preview img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .proof-preview small { color: var(--muted); font-size: 12px; }
+        .sticky-summary {
+            position: fixed;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            max-width: 640px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 2px solid var(--green);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            border-radius: 12px;
+            padding: 11px 16px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            z-index: 900;
+            font-size: 13.5px;
+        }
+        .sticky-summary a {
+            background: var(--green);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .sticky-summary a:hover { background: var(--green-hover); }
+        body.has-sticky { padding-bottom: 84px; }
+        .admin-subtle-link {
+            color: var(--muted);
+            font-size: 12px;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+        }
+        .admin-subtle-link:hover { color: var(--accent); border-color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="top-nav">
+            <div class="logo">
+                A <span>AMEXO</span>
+            </div>
+            <div class="nav-btns">
+                <button class="lang-btn" id="themeToggle" type="button" onclick="toggleTheme()">Light Mode</button>
+                <button class="lang-btn" id="langToggle" type="button" onclick="toggleLanguage()">አማርኛ</button>
+                <a class="nav-btn primary" href="#bookingSection" data-i18n="navBook">Book Tickets</a>
+            </div>
+        </nav>
+
+        <section class="campaign-banner">
+            <span class="campaign-tag" id="campaignTag" data-i18n="campaignTag">ACTIVE CAMPAIGN #CAM-2026-01 (1 - 3000)</span>
+            <h1 id="campaignTitle" data-i18n="mainTitle">AMEXO Grand Launch Draw</h1>
+            <p data-i18n="mainSub">Pick your lucky numbers, transfer funds via bank, upload your receipt screenshot, and win amazing prizes.</p>
+
+            <div class="stats-row">
+                <div class="stat-card"><span data-i18n="stAvailLbl">Available</span><strong id="stAvail" style="color:var(--green);">0</strong></div>
+                <div class="stat-card"><span data-i18n="stResLbl">Reserved</span><strong id="stRes" style="color:var(--orange);">0</strong></div>
+                <div class="stat-card"><span data-i18n="stBookLbl">Booked / Sold</span><strong id="stBook" style="color:var(--red);">0</strong></div>
+                <div class="stat-card"><span data-i18n="stWinLbl">Winners</span><strong id="stWin" style="color:var(--purple);">0</strong></div>
+            </div>
+        </section>
+
+        <h2 class="section-heading" style="color:var(--accent);" data-i18n="prizeShowcaseTitle">Featured Campaign Prizes</h2>
+        <div class="prize-showcase" id="publicPrizesContainer"></div>
+
+        <h2 class="section-heading" style="color:var(--purple);" data-i18n="rankedBoardTitle">Ranked Lucky Draw Board</h2>
+        <div class="ranked-board-grid" id="publicRankedBoard"></div>
+
+        <section class="card">
+            <div class="grid-toolbar">
+                <div>
+                    <h2 class="section-heading" style="margin:0 0 4px 0;" data-i18n="gridTitle">Interactive Ticket Selection Grid (1 - 3000)</h2>
+                    <div class="legend">
+                        <span><i class="dot" style="background:var(--green);"></i><span data-i18n="legAvail">Available</span></span>
+                        <span><i class="dot" style="background:var(--orange);"></i><span data-i18n="legRes">Reserved</span></span>
+                        <span><i class="dot" style="background:var(--red);"></i><span data-i18n="legBook">Booked / Sold</span></span>
+                        <span><i class="dot" style="background:var(--purple);"></i><span data-i18n="legWin">Winner</span></span>
+                    </div>
+                </div>
+                <input type="number" id="findTicketInput" class="search-ticket" min="1" max="3000" placeholder="Find ticket #..." data-i18n-placeholder="findPlaceholder" oninput="highlightTicket()">
+            </div>
+            <div class="range-tabs" id="rangeTabs" role="tablist" aria-label="Ticket number ranges">
+                <button type="button" class="range-tab active" data-start="1" data-end="500">1–500</button>
+                <button type="button" class="range-tab" data-start="501" data-end="1000">501–1000</button>
+                <button type="button" class="range-tab" data-start="1001" data-end="1500">1001–1500</button>
+                <button type="button" class="range-tab" data-start="1501" data-end="2000">1501–2000</button>
+                <button type="button" class="range-tab" data-start="2001" data-end="2500">2001–2500</button>
+                <button type="button" class="range-tab" data-start="2501" data-end="3000">2501–3000</button>
+            </div>
+            <div class="ticket-grid" id="ticketGrid"></div>
+        </section>
+
+        <section class="card" id="bookingSection">
+            <h2 class="section-heading" style="margin-top:0;" data-i18n="formTitle">Customer Booking &amp; Payment Form</h2>
+
+            <div id="formAlert" class="form-alert" role="alert"></div>
+
+            <form id="bookingForm" onsubmit="submitBooking(event)" novalidate>
+                <label for="selectedTicketsDisplay" data-i18n="selLbl">Selected Tickets</label>
+                <input type="text" id="selectedTicketsDisplay" readonly placeholder="Click available tickets from the grid above..." data-i18n-placeholder="selPlaceholder" style="color:var(--accent); font-weight:700;">
+
+                <label for="custLotteryType" data-i18n="lotteryTypeLbl">Lottery Type / Category *</label>
+                <select id="custLotteryType" onchange="updateCustomerPriceHint()"></select>
+                <small id="priceHint" class="price-hint"></small>
+
+                <label for="custName" data-i18n="nameLbl">Full Name *</label>
+                <input type="text" id="custName" maxlength="100" placeholder="e.g., Abenezer Tamirat" required>
+
+                <label for="custPhone" data-i18n="phoneLbl">Phone Number (Required) *</label>
+                <input type="tel" id="custPhone" maxlength="20" placeholder="e.g., 0963162779" required>
+
+                <label for="custAddress" data-i18n="addrLbl">Delivery / Residence Address (Optional)</label>
+                <textarea id="custAddress" rows="2" maxlength="1000" placeholder="e.g., Hossana, Ethiopia"></textarea>
+
+                <div class="bank-info-box">
+                    <strong data-i18n="bankHeader">Official Bank Transfer Accounts:</strong>
+                    <div class="bank-row">
+                        <span>&bull; <strong>CBE:</strong> <code>1000773498052</code> (AMANUEL TAMIRAT)</span>
+                        <button type="button" class="copy-btn" data-copy="1000773498052" onclick="copyAccount(this)" data-i18n="copyBtn">Copy</button>
+                    </div>
+                    <div class="bank-row">
+                        <span>&bull; <strong>Telebirr:</strong> <code>0963162779</code> (ABENEZER TAMIRAT)</span>
+                        <button type="button" class="copy-btn" data-copy="0963162779" onclick="copyAccount(this)" data-i18n="copyBtn">Copy</button>
+                    </div>
+                    <div class="bank-row">
+                        <span>&bull; <strong>Dashen Bank:</strong> <code>5504924222011</code> (AMANUEL TAMIRAT)</span>
+                        <button type="button" class="copy-btn" data-copy="5504924222011" onclick="copyAccount(this)" data-i18n="copyBtn">Copy</button>
+                    </div>
+                    <span class="bank-note" data-i18n="bankNote">Send the exact total amount before submitting. Our admin team verifies every transfer before approving tickets.</span>
+                </div>
+
+                <label for="bankProvider" data-i18n="bankSelLbl">Select Payment Provider *</label>
+                <select id="bankProvider" required>
+                    <option value="CBE">Commercial Bank of Ethiopia (CBE)</option>
+                    <option value="Telebirr">Telebirr</option>
+                    <option value="Dashen">Dashen Bank</option>
+                </select>
+
+                <label for="custAmount" data-i18n="amountLbl">Total Transfer Amount (ETB) *</label>
+                <input type="number" id="custAmount" placeholder="Enter exact total amount (e.g. 100)" min="1" step="0.01" required>
+
+                <label for="txnId" data-i18n="txnLbl">Bank Transaction Reference / ID (Optional)</label>
+                <input type="text" id="txnId" maxlength="100" placeholder="Enter transaction reference if available" data-i18n-placeholder="txnPlaceholder">
+
+                <label for="paymentScreenshot" data-i18n="proofLbl">Payment Screenshot *</label>
+                <input type="file" id="paymentScreenshot" accept="image/jpeg,image/png,image/webp" required onchange="previewScreenshot()">
+                <div class="proof-preview" id="proofPreviewBox">
+                    <img id="proofPreviewImg" src="" alt="Selected payment screenshot preview">
+                    <small id="proofPreviewMeta"></small>
+                </div>
+                <small class="helper" data-i18n="proofHint">Accepted formats: JPG, JPEG, PNG, WEBP. Maximum size: 5 MB. Stored securely outside the public web directory.</small>
+
+                <button type="submit" class="btn-main" id="submitBtn" data-i18n="submitBtn">Submit Booking &amp; Payment &rarr;</button>
+            </form>
+        </section>
+
+        <footer class="footer-card">
+            <div class="footer-top">
+                <div class="dev-avatar">AM</div>
+                <div>
+                    <div style="color:var(--accent); font-weight:700; font-size:15px;" data-i18n="devAmLine">በኢንጂነር አቤንሚራክል የተሰራ — ፉል-ስታክ ሶፍትዌር አበልጻጊ</div>
+                    <div style="font-size:15px; font-weight:700; color:var(--text); margin-top:2px;">Developed by ABENMIRACLE (Abenezer Tamirat) — Full-Stack Software Developer</div>
+                    <div style="font-size:13px; color:var(--muted); margin-top:3px;" data-i18n="devTagline">Think Digital. Manage Smarter.</div>
+                </div>
+            </div>
+            <div class="footer-contacts">
+                <div class="contact-pill">
+                    <span data-i18n="supportLbl">Support:</span>
+                    <strong style="color:var(--accent);">+251993295816</strong> / <strong style="color:var(--accent);">+251963162779</strong>
+                </div>
+                <a class="telegram-pill" href="https://t.me/abenmiracle" target="_blank" rel="noopener noreferrer">
+                    Telegram: @abenmiracle
+                </a>
+                <a class="admin-subtle-link" href="admin.html" data-i18n="navAdmin">Admin Portal</a>
+            </div>
+        </footer>
+    </div>
+
+    <div class="sticky-summary" id="stickySummary">
+        <span id="stickySummaryText"></span>
+        <a href="#bookingSection" data-i18n="continuePayment">Continue to Payment &rarr;</a>
+    </div>
+
+    <script>
+        let currentLang = 'en';
+        let appData = { campaign: null, tickets: [], prizes: [], rankedTypes: [], stats: {} };
+        let activePrices = {};
+        let selectedTickets = [];
+        let lastTicketSignature = '';
+        let activeRangeStart = 1;
+        let activeRangeEnd = 500;
+        let previewObjectUrl = null;
+
+        const translations = {
+            en: {
+                langBtn: 'አማርኛ',
+                themeLight: 'Light Mode',
+                themeDark: 'Dark Mode',
+                navBook: 'Book Tickets',
+                navAdmin: 'Admin Portal',
+                campaignTag: 'ACTIVE CAMPAIGN',
+                mainTitle: 'AMEXO Grand Launch Draw',
+                mainSub: 'Pick your lucky numbers, transfer funds via bank, upload your receipt screenshot, and win amazing prizes.',
+                stAvailLbl: 'Available',
+                stResLbl: 'Reserved',
+                stBookLbl: 'Booked / Sold',
+                stWinLbl: 'Winners',
+                prizeShowcaseTitle: 'Featured Campaign Prizes',
+                rankedBoardTitle: 'Ranked Lucky Draw Board',
+                gridTitle: 'Interactive Ticket Selection Grid (1 - 3000)',
+                legAvail: 'Available',
+                legRes: 'Reserved',
+                legBook: 'Booked / Sold',
+                legWin: 'Winner',
+                findPlaceholder: 'Find ticket #...',
+                formTitle: 'Customer Booking & Payment Form',
+                selLbl: 'Selected Tickets',
+                selPlaceholder: 'Click available tickets from the grid above...',
+                lotteryTypeLbl: 'Lottery Type / Category *',
+                nameLbl: 'Full Name *',
+                phoneLbl: 'Phone Number (Required) *',
+                addrLbl: 'Delivery / Residence Address (Optional)',
+                bankHeader: 'Official Bank Transfer Accounts:',
+                bankNote: 'Send the exact total amount before submitting. Our admin team verifies every transfer before approving tickets.',
+                bankSelLbl: 'Select Payment Provider *',
+                amountLbl: 'Total Transfer Amount (ETB) *',
+                txnLbl: 'Bank Transaction Reference / ID (Optional)',
+                txnPlaceholder: 'Enter transaction reference if available',
+                proofLbl: 'Payment Screenshot *',
+                proofHint: 'Accepted formats: JPG, JPEG, PNG, WEBP. Maximum size: 5 MB. Stored securely outside the public web directory.',
+                submitBtn: 'Submit Booking & Payment →',
+                submittingBtn: 'Submitting...',
+                supportLbl: 'Support:',
+                copyBtn: 'Copy',
+                copiedBtn: 'Copied!',
+                continuePayment: 'Continue to Payment →',
+                noPrizes: 'No prizes published yet. Check back soon.',
+                noRanked: 'No ranked prizes assigned yet.',
+                awaitingDraw: 'Awaiting draw assignment',
+                noTickets: 'No tickets generated yet for this campaign.',
+                errFillFields: 'Please select ticket(s), complete all required fields, and upload your payment screenshot.',
+                errSize: 'Payment screenshot must not exceed 5 MB.',
+                errFormat: 'Please upload a valid JPG, PNG, or WEBP image.',
+                errPriceMissing: 'Ticket pricing could not be loaded. Please refresh the page.',
+                errExactAmount: 'Please enter the exact required payment amount: ',
+                errUnavailable: 'One or more selected tickets are no longer available.',
+                okSubmitted: 'Booking submitted successfully! Save your reference code: ',
+                errSubmitFail: 'Booking submission failed. Please try again.',
+                errNetwork: 'Connection error. Please check your internet connection and try again.'
+            },
+            am: {
+                langBtn: 'English',
+                themeLight: 'ብርሃን ሁኔታ',
+                themeDark: 'ጨለማ ሁኔታ',
+                navBook: 'ቲኬት ይምረጡ',
+                navAdmin: 'የአስተዳዳሪ ገጽ',
+                campaignTag: 'ንቁ ዘመቻ',
+                mainTitle: 'AMEXO ታላቅ የሎተሪ ዕጣ ማውጫ',
+                mainSub: 'የዕድል ቁጥሮችዎን ይምረጡ፣ ክፍያዎን በባንክ ያስተላልፉ፣ የክፍያ ማስረጃ ስክሪንሾት ይላኩ እና ያሸንፉ።',
+                stAvailLbl: 'ያሉ',
+                stResLbl: 'የተያዙ',
+                stBookLbl: 'የተረጋገጡ / የተሸጡ',
+                stWinLbl: 'አሸናፊዎች',
+                prizeShowcaseTitle: 'ተመራጭ የዘመቻ ሽልማቶች',
+                rankedBoardTitle: 'በደረጃ የተደራጀ የዕጣ ሽልማት ሰሌዳ',
+                gridTitle: 'የቲኬት መምረጫ ሰንጠረዥ (1 - 3000)',
+                legAvail: 'ያለ',
+                legRes: 'የተያዘ',
+                legBook: 'የተረጋገጠ / የተሸጠ',
+                legWin: 'አሸናፊ',
+                findPlaceholder: 'ቲኬት ቁጥር ፈልግ...',
+                formTitle: 'የደንበኛ ቲኬት ምዝገባና የክፍያ ቅጽ',
+                selLbl: 'የተመረጡ ቲኬቶች',
+                selPlaceholder: 'ከላይ ካለው ሰንጠረዥ የሚገኙ ቲኬቶችን ይጫኑ...',
+                lotteryTypeLbl: 'የሎተሪ ዓይነት / ምድብ *',
+                nameLbl: 'ሙሉ ስም *',
+                phoneLbl: 'ስልክ ቁጥር (አስፈላጊ) *',
+                addrLbl: 'የመኖሪያ / የመላኪያ አድራሻ (አማራጭ)',
+                bankHeader: 'ይፋዊ የባንክ ሂሳቦች፦',
+                bankNote: 'ትክክለኛውን ጠቅላላ መጠን ከላኩ በኋላ ያስገቡ። አስተዳዳሪው ክፍያውን ካረጋገጠ በኋላ ቲኬትዎ ይጸድቃል።',
+                bankSelLbl: 'የክፍያ አማራጭ ይምረጡ *',
+                amountLbl: 'ጠቅላላ የሚከፈል ገንዘብ (ብር) *',
+                txnLbl: 'የባንክ ግብይት ቁጥር (አማራጭ)',
+                txnPlaceholder: 'የግብይት መለያ ካለዎት ያስገቡ',
+                proofLbl: 'የክፍያ ማስረጃ ስክሪንሾት *',
+                proofHint: 'ተቀባይነት ያላቸው ቅርጸቶች፦ JPG, JPEG, PNG, WEBP። ከፍተኛው መጠን፦ 5 MB። በደህንነት ይቀመጣል።',
+                submitBtn: 'ቦታ ማስያዝና ክፍያ ያስገቡ →',
+                submittingBtn: 'በመላክ ላይ...',
+                supportLbl: 'ድጋፍ:',
+                copyBtn: 'ቅዳ',
+                copiedBtn: 'ተቀድቷል!',
+                continuePayment: 'ወደ ክፍያ ይቀጥሉ →',
+                noPrizes: 'ምንም ሽልማቶች ገና አልታተሙም።',
+                noRanked: 'ምንም የደረጃ ሽልማት ገና አልተመደበም።',
+                awaitingDraw: 'ዕጣ በመጠባበቅ ላይ',
+                noTickets: 'ለዚህ ዘመቻ ቲኬቶች ገና አልተፈጠሩም።',
+                errFillFields: 'እባክዎ ቲኬት ይምረጡ፣ ሁሉንም አስፈላጊ መስኮች ይሙሉ እና የክፍያ ስክሪንሾት ይጫኑ።',
+                errSize: 'የክፍያ ስክሪንሾት ከ 5 MB መብለጥ የለበትም።',
+                errFormat: 'እባክዎ ትክክለኛ JPG, PNG ወይም WEBP ምስል ይጫኑ።',
+                errPriceMissing: 'የቲኬት ዋጋ ማምጣት አልተቻለም። እባክዎ ገጹን ያድሱ።',
+                errExactAmount: 'እባክዎ ትክክለኛውን የክፍያ መጠን ያስገቡ፦ ',
+                errUnavailable: 'ከተመረጡት ቲኬቶች አንዱ ወይም ከዚያ በላይ አይገኝም።',
+                okSubmitted: 'ቦታ ማስያዝዎ በተሳካ ሁኔታ ተልኳል! የማጣቀሻ ኮድዎ፦ ',
+                errSubmitFail: 'መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።',
+                errNetwork: 'የግንኙነት ችግር ተከስቷል። እባክዎ ኢንተርኔትዎን አረጋግጠው እንደገና ይሞክሩ።'
+            }
+        };
+
+        function t(key) {
+            return (translations[currentLang] && translations[currentLang][key]) || translations.en[key] || key;
+        }
+
+        function escapeHtml(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function applyTheme() {
+            const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            const btn = document.getElementById('themeToggle');
+            if (btn) {
+                btn.textContent = theme === 'dark' ? t('themeLight') : t('themeDark');
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('amexo-theme', next); } catch (e) {}
+            applyTheme();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'am' : 'en';
+            document.documentElement.lang = currentLang;
+            document.getElementById('langToggle').textContent = t('langBtn');
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+            });
+            applyTheme();
+            renderCampaignHeader();
+            renderPrizesAndBoard();
+            updateCustomerPriceHint();
+        }
+
+        function showAlert(message, isError = true) {
+            const box = document.getElementById('formAlert');
+            box.textContent = message;
+            box.className = 'form-alert ' + (isError ? 'error' : 'success');
+            box.style.display = 'block';
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clearAlert() {
+            const box = document.getElementById('formAlert');
+            box.style.display = 'none';
+            box.textContent = '';
+        }
+
+        function normalizeTicketNum(val) {
+            const s = String(val ?? '').trim();
+            if (!/^\d+$/.test(s)) return null;
+            const n = Number(s);
+            return Number.isSafeInteger(n) && n >= 1 && n <= 3000 ? n : null;
+        }
+
+        function renderCampaignHeader() {
+            const c = appData.campaign;
+            if (!c) return;
+            document.getElementById('campaignTag').textContent = `${t('campaignTag')} #${c.lottery_code} (1 - ${c.total_tickets || 3000})`;
+            document.getElementById('campaignTitle').textContent = currentLang === 'am' && c.title_am ? c.title_am : (c.title_en || t('mainTitle'));
+        }
+
+        function renderPrizesAndBoard() {
+            const pContainer = document.getElementById('publicPrizesContainer');
+            const prizes = appData.prizes || [];
+            pContainer.innerHTML = prizes.length
+                ? prizes.map(p => `<div class="prize-card"><strong>${escapeHtml(p.prize_name)}</strong><p>${escapeHtml(p.prize_description || '')}</p></div>`).join('')
+                : `<div class="prize-card" style="grid-column:1/-1; color:var(--muted);">${escapeHtml(t('noPrizes'))}</div>`;
+
+            const board = document.getElementById('publicRankedBoard');
+            const items = appData.rankedTypes || [];
+            board.innerHTML = items.length
+                ? items.map(rt => {
+                    const hasWinner = rt.winner_ticket !== null && rt.winner_ticket !== undefined && String(rt.winner_ticket) !== '';
+                    return `<div class="ranked-card">
+                        <span class="rank-pill">${escapeHtml(rt.rank_title)}</span>
+                        <div style="font-size:16px; font-weight:700; color:var(--accent); margin-bottom:6px;">${escapeHtml(rt.prize_item)}</div>
+                        ${hasWinner
+                            ? `<div style="font-size:13px; color:var(--green); font-weight:700;">#${escapeHtml(rt.winner_ticket)} — ${escapeHtml(rt.winner_name || '')}</div>`
+                            : `<div style="font-size:12px; color:var(--muted);">${escapeHtml(t('awaitingDraw'))}</div>`
+                        }
+                    </div>`;
+                }).join('')
+                : `<div class="ranked-card" style="grid-column:1/-1; text-align:center; color:var(--muted);">${escapeHtml(t('noRanked'))}</div>`;
+        }
+
+        function renderPriceDropdown(rows) {
+            const sel = document.getElementById('custLotteryType');
+            const previous = sel.value;
+            activePrices = {};
+            rows.forEach(r => { activePrices[r.lottery_type] = Number(r.amount); });
+
+            sel.innerHTML = rows.map(r => `<option value="${escapeHtml(r.lottery_type)}">${escapeHtml(r.lottery_type)} — ${escapeHtml(Number(r.amount).toFixed(2))} ETB</option>`).join('');
+            if (previous && Object.prototype.hasOwnProperty.call(activePrices, previous)) {
+                sel.value = previous;
+            }
+            updateCustomerPriceHint();
+        }
+
+        function updateCustomerPriceHint() {
+            const type = document.getElementById('custLotteryType').value;
+            const unit = activePrices[type];
+            const hintEl = document.getElementById('priceHint');
+            if (!unit || !Number.isFinite(unit)) {
+                hintEl.textContent = t('errPriceMissing');
+                return;
+            }
+            const count = selectedTickets.length;
+            const effectiveCount = count || 1;
+            const total = (unit * effectiveCount).toFixed(2);
+            hintEl.textContent = currentLang === 'am'
+                ? `የአንድ ቲኬት ዋጋ፦ ${unit.toFixed(2)} ብር | ለተመረጡት ${effectiveCount} ቲኬቶች ጠቅላላ፦ ${total} ብር`
+                : `Price: ${unit.toFixed(2)} ETB per ticket | Exact total for ${effectiveCount} ticket(s): ${total} ETB`;
+
+            const amountInput = document.getElementById('custAmount');
+            if (amountInput && count > 0) {
+                amountInput.value = total;
+            }
+
+            const bar = document.getElementById('stickySummary');
+            const barText = document.getElementById('stickySummaryText');
+            if (bar && barText) {
+                if (count > 0) {
+                    barText.textContent = currentLang === 'am'
+                        ? `${count} ቲኬት ተመርጧል • ${total} ብር`
+                        : `${count} ticket(s) selected • ${total} ETB`;
+                    bar.style.display = 'flex';
+                    document.body.classList.add('has-sticky');
+                } else {
+                    bar.style.display = 'none';
+                    document.body.classList.remove('has-sticky');
+                }
+            }
+        }
+
+        function copyAccount(btn) {
+            const value = btn.getAttribute('data-copy') || '';
+            if (!value) return;
+            const done = () => {
+                btn.textContent = t('copiedBtn');
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = t('copyBtn');
+                    btn.classList.remove('copied');
+                }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(value).then(done).catch(() => {
+                    fallbackCopy(value);
+                    done();
+                });
+            } else {
+                fallbackCopy(value);
+                done();
+            }
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function previewScreenshot() {
+            const input = document.getElementById('paymentScreenshot');
+            const box = document.getElementById('proofPreviewBox');
+            const img = document.getElementById('proofPreviewImg');
+            const meta = document.getElementById('proofPreviewMeta');
+            if (previewObjectUrl) {
+                URL.revokeObjectURL(previewObjectUrl);
+                previewObjectUrl = null;
+            }
+            const file = input.files && input.files[0];
+            if (!file) {
+                box.style.display = 'none';
+                img.src = '';
+                return;
+            }
+            previewObjectUrl = URL.createObjectURL(file);
+            img.src = previewObjectUrl;
+            const kb = (file.size / 1024).toFixed(0);
+            meta.textContent = `${file.name} (${kb} KB)`;
+            box.style.display = 'block';
+        }
+
+        function renderTicketGrid(force = false) {
+            const tickets = appData.tickets || [];
+            const statusMap = new Map();
+            let avail = 0, res = 0, book = 0, win = 0;
+
+            tickets.forEach(tk => {
+                const num = normalizeTicketNum(tk.ticket_number);
+                if (!num) return;
+                const st = String(tk.status || 'available').toLowerCase();
+                statusMap.set(num, st);
+                if (st === 'available') avail++;
+                else if (st === 'reserved') res++;
+                else if (st === 'booked' || st === 'sold' || st === 'approved') book++;
+                else if (st === 'winner') win++;
+            });
+
+            document.getElementById('stAvail').textContent = avail;
+            document.getElementById('stRes').textContent = res;
+            document.getElementById('stBook').textContent = book;
+            document.getElementById('stWin').textContent = win;
+
+            selectedTickets = selectedTickets.filter(n => statusMap.get(n) === 'available');
+            document.getElementById('selectedTicketsDisplay').value = selectedTickets.map(n => `#${n}`).join(', ');
+            updateCustomerPriceHint();
+
+            const signature = `${activeRangeStart}-${activeRangeEnd}|` + tickets.map(tk => `${tk.ticket_number}:${tk.status}`).join(',') + '|' + selectedTickets.join(',');
+            if (!force && signature === lastTicketSignature) return;
+            lastTicketSignature = signature;
+
+            const grid = document.getElementById('ticketGrid');
+            if (!tickets.length) {
+                grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:20px;">${escapeHtml(t('noTickets'))}</div>`;
+                return;
+            }
+
+            const selectedSet = new Set(selectedTickets);
+            const parts = [];
+            tickets.forEach(tk => {
+                const num = normalizeTicketNum(tk.ticket_number);
+                if (!num || num < activeRangeStart || num > activeRangeEnd) return;
+                const st = String(tk.status || 'available').toLowerCase();
+                const isAvail = st === 'available';
+                let cls = isAvail ? 'available' : (st === 'reserved' ? 'reserved' : (st === 'winner' ? 'winner' : 'booked'));
+                if (isAvail && selectedSet.has(num)) cls = 'selected';
+                parts.push(
+                    `<button type="button" id="tk-${num}" class="t-btn ${cls}" ${isAvail ? '' : 'disabled aria-disabled="true"'} title="#${num} (${escapeHtml(st)})" data-ticket="${num}" data-status="${escapeHtml(st)}">${num}</button>`
+                );
+            });
+            grid.innerHTML = parts.join('');
+            highlightTicket();
+        }
+
+        function setActiveRange(start, end) {
+            activeRangeStart = start;
+            activeRangeEnd = end;
+            document.querySelectorAll('.range-tab').forEach(tab => {
+                const isMatch = Number(tab.dataset.start) === start && Number(tab.dataset.end) === end;
+                tab.classList.toggle('active', isMatch);
+            });
+            renderTicketGrid(true);
+        }
+
+        document.getElementById('rangeTabs').addEventListener('click', (e) => {
+            const tab = e.target.closest('.range-tab');
+            if (!tab) return;
+            setActiveRange(Number(tab.dataset.start), Number(tab.dataset.end));
+        });
+
+        document.getElementById('ticketGrid').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-ticket]');
+            if (!btn || btn.disabled) return;
+            const num = Number(btn.dataset.ticket);
+            const st = btn.dataset.status;
+            if (!num || st !== 'available') return;
+
+            const idx = selectedTickets.indexOf(num);
+            if (idx > -1) selectedTickets.splice(idx, 1);
+            else {
+                selectedTickets.push(num);
+                selectedTickets.sort((a, b) => a - b);
+            }
+            renderTicketGrid(false);
+        });
+
+        function highlightTicket() {
+            document.querySelectorAll('.t-btn.highlight').forEach(el => el.classList.remove('highlight'));
+            const val = normalizeTicketNum(document.getElementById('findTicketInput').value);
+            if (!val) return;
+            if (val < activeRangeStart || val > activeRangeEnd) {
+                const chunkStart = Math.floor((val - 1) / 500) * 500 + 1;
+                const chunkEnd = chunkStart + 499;
+                activeRangeStart = chunkStart;
+                activeRangeEnd = chunkEnd;
+                document.querySelectorAll('.range-tab').forEach(tab => {
+                    tab.classList.toggle('active', Number(tab.dataset.start) === chunkStart);
+                });
+                renderTicketGrid(true);
+                return;
+            }
+            const target = document.getElementById('tk-' + val);
+            if (target) {
+                target.classList.add('highlight');
+                target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        async function fetchAppData() {
+            try {
+                const [stateRes, priceRes] = await Promise.all([
+                    fetch('api.php?action=get_state'),
+                    fetch('api.php?action=get_prices')
+                ]);
+                const stateJson = await stateRes.json();
+                if (stateJson.status === 'success') {
+                    appData = stateJson;
+                    renderCampaignHeader();
+                    renderPrizesAndBoard();
+                    renderTicketGrid(false);
+                }
+                const priceJson = await priceRes.json();
+                if (priceJson.success && Array.isArray(priceJson.raw_rows)) {
+                    renderPriceDropdown(priceJson.raw_rows);
+                }
+            } catch (e) {
+                console.error('AMEXO fetch error:', e);
+            }
+        }
+
+        async function submitBooking(e) {
+            e.preventDefault();
+            clearAlert();
+
+            const lotteryType = document.getElementById('custLotteryType').value;
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const bank = document.getElementById('bankProvider').value;
+            const amount = parseFloat(document.getElementById('custAmount').value);
+            const txnId = document.getElementById('txnId').value.trim();
+            const screenshot = document.getElementById('paymentScreenshot').files[0];
+
+            if (!name || !phone || !bank || !screenshot || !Number.isFinite(amount) || amount <= 0 || !selectedTickets.length) {
+                showAlert(t('errFillFields'), true);
+                return;
+            }
+            if (screenshot.size > 5 * 1024 * 1024) {
+                showAlert(t('errSize'), true);
+                return;
+            }
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(screenshot.type)) {
+                showAlert(t('errFormat'), true);
+                return;
+            }
+
+            const unitPrice = activePrices[lotteryType];
+            if (!unitPrice || !Number.isFinite(unitPrice)) {
+                showAlert(t('errPriceMissing'), true);
+                return;
+            }
+            const requiredTotal = Number((unitPrice * selectedTickets.length).toFixed(2));
+            if (Math.abs(amount - requiredTotal) > 0.009) {
+                showAlert(`${t('errExactAmount')}${requiredTotal.toFixed(2)} ETB`, true);
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = t('submittingBtn');
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('phone', phone);
+            formData.append('address', address);
+            formData.append('bank_provider', bank);
+            formData.append('transaction_id', txnId);
+            formData.append('tickets', JSON.stringify(selectedTickets));
+            formData.append('lottery_type', lotteryType);
+            formData.append('amount', amount.toFixed(2));
+            formData.append('payment_screenshot', screenshot);
+
+            try {
+                const res = await fetch('api.php?action=submit_booking', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (res.ok && data.status === 'success') {
+                    showAlert(`${t('okSubmitted')}${data.ref_code}`, false);
+                    selectedTickets = [];
+                    document.getElementById('bookingForm').reset();
+                    previewScreenshot();
+                    await fetchAppData();
+                } else {
+                    showAlert(data.message || t('errSubmitFail'), true);
+                    await fetchAppData();
+                }
+            } catch (err) {
+                showAlert(t('errNetwork'), true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = t('submitBtn');
+            }
+        }
+
+        applyTheme();
+        fetchAppData();
+        setInterval(fetchAppData, 15000);
+    </script>
+</body>
+</html>

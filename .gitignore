@@ -1,0 +1,32 @@
+# Real database credentials
+/config/db.php
+.env
+.env.*
+!.env.example
+
+# Private data and uploads
+/private/
+/uploads/
+/payment-proofs/
+/proofs/
+
+# Backups and database exports
+*.bak
+*.backup
+*.old
+*.sql
+*.zip
+*.log
+
+# Runtime files
+*.tmp
+*.cache
+/session/
+
+# Dependencies and editor files
+/vendor/
+/node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

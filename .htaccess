@@ -1,0 +1,9 @@
+Options -Indexes
+
+# Block hidden files, backups, SQL dumps, logs, and notes
+<FilesMatch "(^\.|\.(bak|backup|old|sql|log|ini|env|disabled|md|txt)$)">
+    Require all denied
+</FilesMatch>
+
+# Prevent direct access to config PHP files
+RedirectMatch 403 ^/amexo/config/
